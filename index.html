@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI VIBE 2026 — Thiết kế Slide chuyên nghiệp bằng AI | Viettel Networks</title>
+    
+    <!-- 
+        [CẤU TRÚC FILE]
+        - CSS: Tailwind CSS (Base), Custom Animations (Keyframes), Swiss Design Overrides.
+        - HTML: 11 Sections theo cấu trúc grid-based.
+        - JS: Vanilla JS cho Countdown, Counting Animation, Tab Switching, FOMO Toast, Sticky CTA.
+    -->
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        viettel: '#EE0033',
+                        navy: '#1A1F3A',
+                        'navy-dark': '#0F172A',
+                        cyan: '#00D4FF',
+                        accent: '#7C3AED',
+                        'text-main': '#0F172A',
+                        'text-sub': '#64748B',
+                        'bg-light': '#F8F9FB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Be Vietnam Pro', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Swiss Design & Custom Animation */
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #0F172A; }
+        h1, h2, h3 { font-family: 'Be Vietnam Pro', sans-serif; line-height: 1.2; letter-spacing: -0.02em; }
+        
+        .ai-gradient-text {
+            background: linear-gradient(90deg, #EE0033, #7C3AED, #00D4FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(238, 0, 51, 0.4);
+            transform: scale(1.02);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        /* Particle effect placeholder */
+        #particles-js {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1;
+        }
+
+        .tab-active { color: #EE0033; border-bottom: 4px solid #EE0033; }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+        .animate-bounce-slow { animation: bounce-slow 2s infinite; }
+
+        .cta-pulse {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(238, 0, 51, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(238, 0, 51, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(238, 0, 51, 0); }
+        }
+    </style>
+</head>
+<body class="bg-white overflow-x-hidden">
+
+    <!-- [01] NAV -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6 px-4 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-viettel flex items-center justify-center text-white font-black italic">V</div>
+                <span class="text-sm font-black tracking-tighter text-navy uppercase hidden sm:block">Viettel Networks | AI VIBE 2026</span>
+            </div>
+            <div class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-text-sub">
+                <a href="#muc-tieu" class="hover:text-viettel transition-colors">Mục tiêu</a>
+                <a href="#doi-tuong" class="hover:text-viettel transition-colors">Đối tượng</a>
+                <a href="#noi-dung" class="hover:text-viettel transition-colors">Nội dung</a>
+                <a href="#quyen-loi" class="hover:text-viettel transition-colors">Quyền lợi</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:block text-xs font-bold text-navy">☎ 0983 280 780</span>
+                <a href="#dang-ky" class="bg-viettel text-white px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest btn-glow transition-all active:scale-95">Đăng ký ngay</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- [02] HERO -->
+    <section class="relative min-h-screen bg-navy flex items-center pt-20 overflow-hidden">
+        <div id="particles-js" class="opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 md:px-12 w-full relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-block px-4 py-1.5 rounded-full border border-cyan/30 bg-cyan/10 text-cyan text-[10px] font-bold tracking-[0.2em] mb-8 uppercase">
+                        🚀 Chương trình đào tạo nội bộ — Viettel Networks
+                    </div>
+                    <h1 class="text-5xl lg:text-[80px] font-black text-white leading-[0.95] mb-8">
+                        HƯỚNG DẪN <br> THIẾT KẾ <span class="ai-gradient-text uppercase">Slide</span> <br> BẰNG AI
+                    </h1>
+                    <p class="text-lg md:text-xl text-white/60 font-light max-w-xl mb-10 leading-relaxed">
+                        Từ ý tưởng đến Slide đỉnh cao & Landing Page chuyên nghiệp — <span class="text-white font-medium">Bạn không cần biết code. Bạn chỉ cần biết mình muốn gì — AI sẽ làm phần còn lại.</span>
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-12">
+                        <a href="#dang-ky" class="bg-viettel text-white px-8 py-4 rounded-full font-bold text-sm btn-glow cta-pulse flex items-center gap-3">
+                            <span>🚀 Đăng ký ngay — Hạn 12/05</span>
+                        </a>
+                        <a href="#noi-dung" class="border border-white/20 text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-white/5 transition-all">
+                            📋 Xem nội dung chi tiết
+                        </a>
+                    </div>
+                    <div class="flex gap-8 border-t border-white/10 pt-8 text-[10px] font-bold text-white/40 uppercase tracking-widest">
+                        <div class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-viettel"></i> 3,5 giờ học nhanh</div>
+                        <div class="flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-cyan"></i> 2 sản phẩm thật</div>
+                        <div class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-accent"></i> Chứng nhận KNL</div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-viettel to-cyan rounded-2xl blur-2xl opacity-20 animate-pulse"></div>
+                        <div class="relative bg-navy-dark border border-white/10 rounded-2xl p-4 shadow-2xl">
+                            <div class="flex gap-1.5 mb-4 border-b border-white/5 pb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" alt="Mockup AI" class="rounded-lg opacity-80">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/20 animate-bounce-slow">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- [03] TRUST BAR -->
+    <section class="py-20 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 md:px-12">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center mb-16">
+                <div class="reveal">
+                    <div class="text-5xl font-black text-navy mb-2 counter" data-target="3.5">0</div>
+                    <div class="text-[10px] font-bold text-text-sub uppercase tracking-widest">3,5 giờ thực chiến</div>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <div class="text-5xl font-black text-navy mb-2 counter" data-target="2">0</div>
+                    <div class="text-[10px] font-bold text-text-sub uppercase tracking-widest">2 sản phẩm thật</div>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <div class="text-5xl font-black text-navy mb-2">≥<span class="counter" data-target="7">0</span>/10</div>
+                    <div class="text-[10px] font-bold text-text-sub uppercase tracking-widest">Điểm đạt chuẩn</div>
+                </div>
+                <div class="reveal" style="transition-delay: 300ms;">
+                    <div class="text-5xl font-black text-navy mb-2"><span class="counter" data-target="100">0</span>%</div>
+                    <div class="text-[10px] font-bold text-text-sub uppercase tracking-widest">Chứng nhận KNL</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-700">
+                <span class="text-xl font-black italic">Claude</span>
+                <span class="text-xl font-black italic">Gemini</span>
+                <span class="text-xl font-black italic">NotebookLM</span>
+                <span class="text-xl font-black italic">Canva</span>
+                <span class="text-xl font-black italic">GitHub</span>
+                <div class="h-8 w-px bg-gray-300 mx-4 hidden md:block"></div>
+                <div class="flex items-center gap-2 px-4 py-2 border border-navy/10 rounded-lg">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-viettel"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-tighter">Đáp ứng chuẩn VTNet 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [04] LỢI ÍCH -->
+    <section id="muc-tieu" class="py-32 bg-bg-light">
+        <div class="max-w-7xl mx-auto px-4 md:px-12">
+            <div class="grid lg:grid-cols-12 gap-12 mb-20 items-end">
+                <div class="lg:col-span-8 reveal">
+                    <span class="text-viettel font-black text-[10px] uppercase tracking-[0.3em] block mb-6">01 — Mục tiêu chương trình</span>
+                    <h2 class="text-4xl lg:text-6xl font-black text-navy">Học để làm được việc thật, <br> không phải học cho biết.</h2>
+                </div>
+                <div class="lg:col-span-4 reveal">
+                    <p class="text-text-sub text-lg border-l-4 border-viettel pl-6 italic">
+                        "Bạn không cần giỏi công cụ, bạn chỉ cần giỏi cách đặt vấn đề."
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-10 border border-gray-100 hover:border-viettel transition-all duration-500 reveal group">
+                    <div class="w-12 h-12 bg-viettel text-white flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-4">Slide trong dưới 30 phút</h3>
+                    <p class="text-text-sub font-light leading-relaxed">Claude/Gemini/Canva sinh slide chuẩn brand Viettel, thay vì 3-5 tiếng làm thủ công mệt mỏi.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-10 border border-gray-100 hover:border-viettel transition-all duration-500 reveal group" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-accent text-white flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <i data-lucide="wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-4">Làm chủ Skill Claude</h3>
+                    <p class="text-text-sub font-light leading-relaxed">Đóng gói quy trình lặp đi lặp lại thành công cụ dùng lại được, tối ưu hóa triệt để năng suất.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-10 border border-gray-100 hover:border-viettel transition-all duration-500 reveal group" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-cyan text-navy flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <i data-lucide="globe"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-4">Tự build Landing Page</h3>
+                    <p class="text-text-sub font-light leading-relaxed">Không cần HTML/CSS, public lên GitHub miễn phí chỉ với mô tả ý tưởng bằng ngôn ngữ tự nhiên.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-navy p-12 text-white reveal overflow-hidden relative">
+                    <i data-lucide="brain" class="absolute -right-10 -bottom-10 w-64 h-64 text-white/5"></i>
+                    <h3 class="text-2xl font-black mb-6">Tư duy Vibe Coding</h3>
+                    <p class="text-white/60 mb-8 max-w-sm leading-relaxed">Mô tả ý tưởng → AI sinh sản phẩm → Tinh chỉnh → Xuất bản. Đây là kỹ năng sống còn trong kỷ nguyên mới.</p>
+                    <div class="inline-flex items-center gap-2 text-cyan font-bold uppercase text-[10px] tracking-widest">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Đáp ứng chuẩn KNL VTNet 2026
+                    </div>
+                </div>
+                <div class="bg-white p-12 border border-gray-100 reveal flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-red-500 uppercase block mb-1">Trước đây</span>
+                            <span class="text-2xl font-black">❌ 5 TIẾNG</span>
+                        </div>
+                        <div class="h-px w-12 bg-gray-200"></div>
+                        <div class="text-right">
+                            <span class="text-[10px] font-bold text-green-500 uppercase block mb-1">Với AI Vibe</span>
+                            <span class="text-2xl font-black">✅ 30 PHÚT</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-viettel h-full w-[10%] animate-pulse"></div>
+                    </div>
+                    <p class="text-[11px] text-text-sub mt-4 italic font-medium">Tiết kiệm 90% thời gian cho các tác vụ lặp lại.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [05] DÀNH CHO AI -->
+    <section id="doi-tuong" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <h2 class="text-5xl font-black text-navy mb-8 leading-tight italic">AI Vibe dành cho ai?</h2>
+                    <p class="text-text-sub text-lg mb-10 leading-relaxed">
+                        Chương trình được thiết kế cho tinh thần <span class="text-viettel font-bold">"thử nó xem sao"</span>. Không yêu cầu nền tảng IT.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-600"></i></div>
+                            <span class="font-medium text-navy">Cán bộ quản lý cần làm báo cáo, slide chiến lược nhanh.</span>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-600"></i></div>
+                            <span class="font-medium text-navy">Chuyên viên mong muốn tối ưu hóa quy trình làm việc hàng ngày.</span>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-600"></i></div>
+                            <span class="font-medium text-navy">Bất kỳ ai muốn làm chủ AI để không bị bỏ lại phía sau.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-bg-light p-12 border-l-8 border-viettel reveal">
+                    <h3 class="text-xl font-black mb-8 flex items-center gap-3">
+                        <i data-lucide="info" class="text-viettel"></i> Yêu cầu đầu vào
+                    </h3>
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-6">
+                            <i data-lucide="laptop" class="text-navy w-8 h-8 opacity-40"></i>
+                            <span class="text-sm font-bold uppercase tracking-wider">Laptop cá nhân & kết nối Internet</span>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <i data-lucide="user-plus" class="text-navy w-8 h-8 opacity-40"></i>
+                            <span class="text-sm font-bold uppercase tracking-wider">Tài khoản Claude & Gemini (Free)</span>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <i data-lucide="sparkles" class="text-navy w-8 h-8 opacity-40"></i>
+                            <span class="text-sm font-bold uppercase tracking-wider">Tâm thế mở, không ngại cái mới</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [06] CÁCH THỨC HOẠT ĐỘNG -->
+    <section id="noi-dung" class="py-32 bg-navy text-white">
+        <div class="max-w-5xl mx-auto px-4 md:px-12">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-5xl font-black mb-8 italic">Bạn sẽ học gì?</h2>
+                <div class="inline-flex p-1 bg-white/5 rounded-full">
+                    <button onclick="switchTab('part1')" id="btn-part1" class="px-8 py-3 rounded-full text-xs font-bold uppercase transition-all tab-active">PHẦN 1 — CƠ BẢN</button>
+                    <button onclick="switchTab('part2')" id="btn-part2" class="px-8 py-3 rounded-full text-xs font-bold uppercase transition-all text-white/40">PHẦN 2 — NÂNG CAO</button>
+                </div>
+            </div>
+
+            <!-- Tab Content Part 1 -->
+            <div id="part1-content" class="space-y-12 reveal">
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-white/5 p-8 border border-white/10 group hover:border-viettel transition-all">
+                    <div class="md:col-span-2 text-7xl font-black text-white/10 group-hover:text-viettel/20 transition-colors italic">01</div>
+                    <div class="md:col-span-10">
+                        <div class="flex items-center gap-3 mb-4 text-viettel">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em]">Bước 1 — 45 phút</span>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic uppercase">Xây tài liệu nguồn chuẩn</h4>
+                        <p class="text-white/60 font-light leading-relaxed italic">Biến mớ hỗn độn thông tin thành cấu trúc nội dung logic bằng NotebookLM để AI hiểu đúng ý đồ của bạn.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-white/5 p-8 border border-white/10 group hover:border-viettel transition-all">
+                    <div class="md:col-span-2 text-7xl font-black text-white/10 group-hover:text-viettel/20 transition-colors italic">02</div>
+                    <div class="md:col-span-10">
+                        <div class="flex items-center gap-3 mb-4 text-viettel">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em]">Bước 2 — 60 phút</span>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic uppercase text-gradient-ai">Sinh slide tự động</h4>
+                        <p class="text-white/60 font-light leading-relaxed italic">Học cách "nhuộm đỏ" nội dung bằng Claude/Gemini và chuyển hóa thành slide Canva tuyệt đẹp chỉ với vài thao tác.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content Part 2 -->
+            <div id="part2-content" class="hidden space-y-12 reveal">
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-white/5 p-8 border border-white/10 group hover:border-viettel transition-all">
+                    <div class="md:col-span-2 text-7xl font-black text-white/10 group-hover:text-accent/20 transition-colors italic">03</div>
+                    <div class="md:col-span-10">
+                        <div class="flex items-center gap-3 mb-4 text-accent">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em]">Bước 3 — 45 phút</span>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic uppercase">Thiết kế Skill Claude cá nhân</h4>
+                        <p class="text-white/60 font-light leading-relaxed italic">Đóng gói tư duy và kinh nghiệm của bạn thành các "Skill" riêng biệt trên Claude để giải quyết việc khó trong tích tắc.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-white/5 p-8 border border-white/10 group hover:border-viettel transition-all">
+                    <div class="md:col-span-2 text-7xl font-black text-white/10 group-hover:text-cyan/20 transition-colors italic">04</div>
+                    <div class="md:col-span-10">
+                        <div class="flex items-center gap-3 mb-4 text-cyan">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em]">Bước 4 — 60 phút</span>
+                        </div>
+                        <h4 class="text-2xl font-black mb-3 italic uppercase">Tạo Landing Page & Public</h4>
+                        <p class="text-white/60 font-light leading-relaxed italic">Biến ý tưởng thành sản phẩm số thật sự. Tự build website cá nhân hoặc giới thiệu dự án lên GitHub mà không cần code.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center">
+                <a href="#dang-ky" class="inline-block bg-viettel text-white px-12 py-5 rounded-full font-black text-sm btn-glow transition-all uppercase tracking-widest">
+                    Tôi muốn đăng ký ngay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- [07] BẠN SẼ MANG GÌ VỀ -->
+    <section class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-12 text-center">
+            <h2 class="text-4xl font-black text-navy mb-20 italic">Sản phẩm hoàn thành sau lớp học</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="p-12 bg-bg-light border border-gray-100 reveal overflow-hidden relative">
+                    <div class="absolute top-0 right-0 p-8 text-6xl font-black text-black/[0.03] italic">01</div>
+                    <div class="w-16 h-16 bg-navy text-white flex items-center justify-center rounded-2xl mb-10 mx-auto">
+                        <i data-lucide="layout-template" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 italic uppercase">Slide báo cáo AI</h3>
+                    <p class="text-text-sub font-light mb-6 italic leading-relaxed">Được AI thiết kế tối ưu, chuyên nghiệp và sẵn sàng để thuyết trình trước lãnh đạo.</p>
+                    <div class="text-viettel font-black text-lg">Tối đa 8 điểm</div>
+                </div>
+                <div class="p-12 bg-bg-light border border-gray-100 reveal overflow-hidden relative" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 p-8 text-6xl font-black text-black/[0.03] italic">02</div>
+                    <div class="w-16 h-16 bg-cyan text-navy flex items-center justify-center rounded-2xl mb-10 mx-auto">
+                        <i data-lucide="code-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 italic uppercase">Landing Page GitHub</h3>
+                    <p class="text-text-sub font-light mb-6 italic leading-relaxed">Sản phẩm số thực thụ mang đậm dấu ấn cá nhân, có thể truy cập toàn cầu.</p>
+                    <div class="text-cyan font-black text-lg">Bonus 2 điểm</div>
+                </div>
+            </div>
+            <div class="mt-16 inline-flex items-center gap-4 bg-navy text-white px-8 py-4 rounded-xl reveal">
+                <i data-lucide="bar-chart" class="text-viettel"></i>
+                <span class="font-bold text-lg">Tổng 10/10 — Đạt ≥7 điểm để nhận chứng nhận KNL 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- [08] THÔNG TIN CHƯƠNG TRÌNH -->
+    <section id="quyen-loi" class="py-32 bg-bg-light">
+        <div class="max-w-7xl mx-auto px-4 md:px-12">
+            <h2 class="text-5xl font-black text-navy text-center mb-20 italic">
+                <span class="text-viettel">100% MIỄN PHÍ</span> cho CBCNV VTNet
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="bg-white border-8 border-navy reveal overflow-hidden">
+                    <div class="bg-navy p-6 text-white text-xs font-bold uppercase tracking-widest text-center">Thông tin chi tiết</div>
+                    <div class="p-0">
+                        <div class="grid grid-cols-1 divide-y divide-gray-100">
+                            <div class="p-6 flex justify-between items-center group hover:bg-bg-light transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <i data-lucide="calendar" class="text-viettel w-5 h-5"></i>
+                                    <span class="text-[10px] font-bold uppercase text-text-sub">Thời gian</span>
+                                </div>
+                                <span class="font-black text-navy italic">8h30 – 12h00, Thứ Năm 14/05/2026</span>
+                            </div>
+                            <div class="p-6 flex justify-between items-center group hover:bg-bg-light transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <i data-lucide="clock" class="text-viettel w-5 h-5"></i>
+                                    <span class="text-[10px] font-bold uppercase text-text-sub">Thời lượng</span>
+                                </div>
+                                <span class="font-black text-navy italic">3,5 giờ thực chiến</span>
+                            </div>
+                            <div class="p-6 flex justify-between items-center group hover:bg-bg-light transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <i data-lucide="video" class="text-viettel w-5 h-5"></i>
+                                    <span class="text-[10px] font-bold uppercase text-text-sub">Hình thức</span>
+                                </div>
+                                <span class="font-black text-navy italic">Blended (Online + Offline)</span>
+                            </div>
+                            <div class="p-6 flex justify-between items-center group hover:bg-bg-light transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <i data-lucide="map-pin" class="text-viettel w-5 h-5"></i>
+                                    <span class="text-[10px] font-bold uppercase text-text-sub">Địa điểm</span>
+                                </div>
+                                <span class="font-black text-navy italic">Tầng G - Toà Thái Bình / Zoom</span>
+                            </div>
+                            <div class="p-6 flex justify-between items-center group hover:bg-bg-light transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <i data-lucide="user" class="text-viettel w-5 h-5"></i>
+                                    <span class="text-[10px] font-bold uppercase text-text-sub">Hướng dẫn</span>
+                                </div>
+                                <span class="font-black text-navy italic uppercase tracking-tighter">Đ/c Nguyễn Thanh Huyền</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="reveal">
+                        <h4 class="text-xl font-black mb-8 italic uppercase border-b-2 border-navy inline-block pb-1 tracking-wider">Quyền lợi đặc biệt</h4>
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="flex gap-6 items-start p-6 bg-white border border-gray-100">
+                                <div class="w-12 h-12 bg-navy text-white flex-shrink-0 flex items-center justify-center rounded-lg">
+                                    <i data-lucide="award" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-black uppercase text-sm mb-2 italic">Chứng nhận KNL nội bộ</h5>
+                                    <p class="text-sm text-text-sub font-light italic leading-relaxed">Được VTNet công nhận đáp ứng năng lực kỹ năng AI năm 2026.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-start p-6 bg-white border border-gray-100">
+                                <div class="w-12 h-12 bg-viettel text-white flex-shrink-0 flex items-center justify-center rounded-lg">
+                                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-black uppercase text-sm mb-2 italic">Kho Prompt mẫu chuyên sâu</h5>
+                                    <p class="text-sm text-text-sub font-light italic leading-relaxed">Tài liệu "đọc là làm được", áp dụng ngay cho công việc hàng ngày tại đơn vị.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-start p-6 bg-white border border-gray-100">
+                                <div class="w-12 h-12 bg-cyan text-navy flex-shrink-0 flex items-center justify-center rounded-lg">
+                                    <i data-lucide="gift" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-black uppercase text-sm mb-2 italic">Gói quà tặng Bonus</h5>
+                                    <p class="text-sm text-text-sub font-light italic leading-relaxed">Bộ công cụ Claude mở rộng cho Excel, Word, Chrome giúp x5 năng suất.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [09] FAQ -->
+    <section class="py-32 bg-white">
+        <div class="max-w-3xl mx-auto px-4 md:px-12">
+            <h2 class="text-4xl font-black text-navy text-center mb-16 italic uppercase">Giải đáp thắc mắc</h2>
+            <div class="space-y-4">
+                <div class="faq-item border border-gray-100 reveal">
+                    <button class="w-full p-6 text-left flex justify-between items-center bg-bg-light hover:bg-gray-100 transition-colors">
+                        <span class="font-black text-sm uppercase italic">1. Tôi không biết code có học được không?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-viettel transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 text-text-sub font-light italic text-sm leading-relaxed border-t border-gray-100">
+                        Hoàn toàn được! Chương trình sinh ra để dành cho những người không biết code. Chúng ta sử dụng tư duy "Vibe Coding" — mô tả bằng ngôn ngữ tự nhiên để AI thực hiện thay.
+                    </div>
+                </div>
+                <div class="faq-item border border-gray-100 reveal" style="transition-delay: 50ms;">
+                    <button class="w-full p-6 text-left flex justify-between items-center bg-bg-light hover:bg-gray-100 transition-colors">
+                        <span class="font-black text-sm uppercase italic">2. Cần chuẩn bị gì trước khi đến lớp?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-viettel transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 text-text-sub font-light italic text-sm leading-relaxed border-t border-gray-100">
+                        Bạn chỉ cần mang theo Laptop và sẵn sàng tài khoản Claude, Gemini (bản miễn phí). Chúng tôi sẽ gửi hướng dẫn cài đặt chi tiết qua email trước buổi học.
+                    </div>
+                </div>
+                <div class="faq-item border border-gray-100 reveal" style="transition-delay: 100ms;">
+                    <button class="w-full p-6 text-left flex justify-between items-center bg-bg-light hover:bg-gray-100 transition-colors">
+                        <span class="font-black text-sm uppercase italic">3. Tài khoản AI có cần bản trả phí không?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-viettel transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden p-6 text-text-sub font-light italic text-sm leading-relaxed border-t border-gray-100">
+                        Không bắt buộc. Toàn bộ nội dung học đều có thể thực hiện tốt trên phiên bản miễn phí của các công cụ.
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center reveal">
+                <p class="text-text-sub text-sm mb-6 italic">Còn thắc mắc khác? Liên hệ Đ/c Huyền — 0983 280 780</p>
+                <div class="flex justify-center gap-4">
+                    <button class="bg-navy text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest">Zalo</button>
+                    <button class="border border-navy text-navy px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest">Email</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [10] CTA CUỐI -->
+    <section id="dang-ky" class="py-40 bg-navy relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy to-viettel opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 md:px-12 relative z-10 text-center">
+            <h2 class="text-4xl lg:text-7xl font-black text-white mb-12 italic leading-tight">
+                🔥 AI KHÔNG THAY THẾ BẠN. <br>
+                <span class="text-gradient-ai uppercase">NGƯỜI BIẾT DÙNG AI SẼ THAY THẾ BẠN.</span>
+            </h2>
+            
+            <div class="flex justify-center gap-4 md:gap-8 mb-16">
+                <div class="w-20 md:w-32 py-4 bg-white/10 border border-white/20 rounded-xl backdrop-blur-md">
+                    <div id="days" class="text-3xl md:text-5xl font-black text-white">00</div>
+                    <div class="text-[10px] font-bold text-white/40 uppercase tracking-widest">Ngày</div>
+                </div>
+                <div class="w-20 md:w-32 py-4 bg-white/10 border border-white/20 rounded-xl backdrop-blur-md">
+                    <div id="hours" class="text-3xl md:text-5xl font-black text-white">00</div>
+                    <div class="text-[10px] font-bold text-white/40 uppercase tracking-widest">Giờ</div>
+                </div>
+                <div class="w-20 md:w-32 py-4 bg-white/10 border border-white/20 rounded-xl backdrop-blur-md">
+                    <div id="minutes" class="text-3xl md:text-5xl font-black text-white">00</div>
+                    <div class="text-[10px] font-bold text-white/40 uppercase tracking-widest">Phút</div>
+                </div>
+                <div class="w-20 md:w-32 py-4 bg-white/10 border border-white/20 rounded-xl backdrop-blur-md">
+                    <div id="seconds" class="text-3xl md:text-5xl font-black text-white">00</div>
+                    <div class="text-[10px] font-bold text-white/40 uppercase tracking-widest">Giây</div>
+                </div>
+            </div>
+
+            <a href="#" class="inline-block bg-viettel text-white px-12 md:px-20 py-6 md:py-8 rounded-full font-black text-lg md:text-2xl btn-glow cta-pulse transition-all uppercase tracking-tighter mb-12">
+                🚀 ĐĂNG KÝ NGAY — GIỮ CHỖ TRƯỚC 12/05
+            </a>
+            
+            <div class="space-y-4 max-w-2xl mx-auto">
+                <p class="text-white/60 text-sm font-medium italic">Chỉ cần 2 phút điền form • Miễn phí 100% cho CBCNV VTNet • Hẹn gặp bạn sáng Thứ Năm</p>
+                <div class="bg-white/5 p-4 border border-white/10">
+                    <p class="text-cyan font-bold text-sm italic uppercase tracking-wider italic">✅ Mỗi học viên ra khỏi lớp đều mang theo sản phẩm hoàn chỉnh có thể dùng tuần sau</p>
+                </div>
+                <p class="text-white/40 text-xs font-bold uppercase tracking-[0.3em] pt-8">
+                    📞 Hoặc gọi trực tiếp: 0983 280 780 — Đ/c Nguyễn Thanh Huyền
+                </p>
+                <p class="text-white text-xl font-black italic mt-12">— Hẹn gặp bạn tại AI VIBE, sáng Thứ Năm 14/05/2026 —</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [11] FOOTER -->
+    <footer class="py-20 bg-navy-dark text-white border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 md:px-12 grid lg:grid-cols-3 gap-16 items-center">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-10 h-10 bg-viettel flex items-center justify-center text-white font-black italic">V</div>
+                    <span class="text-xl font-black tracking-tighter uppercase italic">Viettel Networks</span>
+                </div>
+                <p class="text-white/40 text-sm italic font-light leading-relaxed">
+                    Tổng Công ty Mạng lưới Viettel — Hành trình bứt phá cùng Trí tuệ nhân tạo 2026.
+                </p>
+            </div>
+            <div class="flex flex-col gap-4 text-[10px] font-bold uppercase tracking-widest">
+                <a href="#muc-tieu" class="text-white/40 hover:text-viettel transition-colors">Mục tiêu đào tạo</a>
+                <a href="#doi-tuong" class="text-white/40 hover:text-viettel transition-colors">Đối tượng tham gia</a>
+                <a href="#noi-dung" class="text-white/40 hover:text-viettel transition-colors">Nội dung học tập</a>
+                <a href="#quyen-loi" class="text-white/40 hover:text-viettel transition-colors">Quyền lợi học viên</a>
+            </div>
+            <div class="lg:text-right">
+                <div class="mb-6">
+                    <span class="block text-[10px] text-white/40 uppercase tracking-widest mb-1">Liên hệ chuyên trách</span>
+                    <span class="block text-lg font-black italic">Đ/c Nguyễn Thanh Huyền</span>
+                    <span class="block text-viettel font-black">0983 280 780</span>
+                </div>
+                <div class="inline-block px-4 py-2 border border-white/10 rounded-lg text-[10px] font-bold uppercase text-white/40 italic">
+                    Đáp ứng KNL — VTNet 2026
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 md:px-12 mt-20 pt-8 border-t border-white/5 text-center">
+            <p class="text-white/20 text-[10px] font-bold uppercase tracking-[0.5em]">
+                © 2026 Viettel Networks — Tất cả quyền được bảo lưu
+            </p>
+        </div>
+    </footer>
+
+    <!-- STICKY CTA BAR -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 w-full bg-viettel text-white py-3 px-6 z-40 transform translate-y-full transition-transform duration-500 flex justify-between items-center md:px-12 shadow-2xl">
+        <div class="text-[10px] font-black uppercase tracking-widest italic hidden sm:block">
+            ⏰ Hạn chót đăng ký: 23h59 ngày 12/05 — Giữ chỗ ngay!
+        </div>
+        <div class="flex-1 sm:flex-none text-center sm:text-right">
+            <a href="#dang-ky" class="inline-block bg-white text-viettel px-8 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-lg">
+                Đăng ký ngay
+            </a>
+        </div>
+    </div>
+
+    <!-- FOMO TOAST -->
+    <div id="fomo-toast" class="fixed bottom-24 left-6 z-50 bg-white p-4 border-l-4 border-viettel shadow-2xl transition-all duration-700 opacity-0 translate-y-10 pointer-events-none max-w-xs">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-viettel/10 flex items-center justify-center rounded-full">
+                <i data-lucide="user-plus" class="w-4 h-4 text-viettel"></i>
+            </div>
+            <div>
+                <p id="fomo-name" class="text-[11px] font-black italic uppercase">Đ/c Nguyễn Văn A</p>
+                <p class="text-[10px] text-text-sub font-light">Vừa đăng ký 3 phút trước</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXIT INTENT POPUP -->
+    <div id="exit-popup" class="fixed inset-0 z-[60] bg-navy/95 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 p-4">
+        <div class="bg-white max-w-md w-full p-12 text-center border-8 border-navy relative">
+            <button onclick="closeExitPopup()" class="absolute top-4 right-4 text-navy hover:text-viettel transition-colors"><i data-lucide="x"></i></button>
+            <div class="text-6xl mb-6">⏳</div>
+            <h3 class="text-3xl font-black text-navy mb-6 italic uppercase">Đừng để lỡ <br> chứng nhận KNL!</h3>
+            <p class="text-text-sub font-light mb-10 italic leading-relaxed">Chương trình chỉ diễn ra một buổi sáng duy nhất. Chỉ mất 2 phút để nâng tầm kỹ năng và được VTNet công nhận.</p>
+            <a href="#dang-ky" onclick="closeExitPopup()" class="block bg-viettel text-white py-5 rounded-full font-black uppercase tracking-widest btn-glow">Đăng ký mất 2 phút!</a>
+        </div>
+    </div>
+
+    <!-- ZALO BUTTON -->
+    <a href="https://zalo.me/0983280780" target="_blank" class="fixed bottom-24 right-6 z-50 w-14 h-14 bg-[#0068ff] rounded-full flex items-center justify-center text-white shadow-2xl transition-transform hover:scale-110 active:scale-95">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Reveal animations
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((el) => {
+                const windowHeight = window.innerHeight;
+                const revealTop = el.getBoundingClientRect().top;
+                const revealPoint = 150;
+                if (revealTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', reveal);
+
+        // Sticky Nav & Sticky CTA
+        const navbar = document.getElementById('navbar');
+        const stickyCta = document.getElementById('sticky-cta');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('glass-nav', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-4');
+                navbar.classList.add('py-6');
+            }
+
+            if (window.scrollY > window.innerHeight) {
+                stickyCta.classList.remove('translate-y-full');
+            } else {
+                stickyCta.classList.add('translate-y-full');
+            }
+        });
+
+        // Tab Switching
+        function switchTab(part) {
+            const part1 = document.getElementById('part1-content');
+            const part2 = document.getElementById('part2-content');
+            const btn1 = document.getElementById('btn-part1');
+            const btn2 = document.getElementById('btn-part2');
+
+            if (part === 'part1') {
+                part1.classList.remove('hidden');
+                part2.classList.add('hidden');
+                btn1.classList.add('tab-active');
+                btn1.classList.remove('text-white/40');
+                btn2.classList.remove('tab-active');
+                btn2.classList.add('text-white/40');
+            } else {
+                part2.classList.remove('hidden');
+                part1.classList.add('hidden');
+                btn2.classList.add('tab-active');
+                btn2.classList.remove('text-white/40');
+                btn1.classList.remove('tab-active');
+                btn1.classList.add('text-white/40');
+            }
+            lucide.createIcons();
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item button').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                const isOpen = !answer.classList.contains('hidden');
+                
+                // Close all
+                document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.add('hidden'));
+                document.querySelectorAll('.faq-item i').forEach(i => i.style.transform = 'rotate(0)');
+
+                if (!isOpen) {
+                    answer.classList.remove('hidden');
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        });
+
+        // Counting Animation
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseFloat(entry.target.dataset.target);
+                    let count = 0;
+                    const speed = target > 50 ? 2 : 0.05;
+                    const timer = setInterval(() => {
+                        count += speed;
+                        if (count >= target) {
+                            entry.target.innerText = target;
+                            clearInterval(timer);
+                        } else {
+                            entry.target.innerText = target % 1 !== 0 ? count.toFixed(1) : Math.floor(count);
+                        }
+                    }, 20);
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(el => countObserver.observe(el));
+
+        // Countdown Timer (Hạn 12/05/2026)
+        const targetDate = new Date("May 12, 2026 23:59:59").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff < 0) return;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+
+        // FOMO Toast
+        const names = ["Đ/c Nguyễn Văn Tú", "Đ/c Lê Thị Mai", "Đ/c Phạm Thành Nam", "Đ/c Trần Minh Đức", "Đ/c Hoàng Thu Hà"];
+        function showFomo() {
+            const nameEl = document.getElementById('fomo-name');
+            const toast = document.getElementById('fomo-toast');
+            nameEl.innerText = names[Math.floor(Math.random() * names.length)];
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+            }, 5000);
+        }
+        setInterval(showFomo, 15000);
+
+        // Exit Intent
+        let popupShown = false;
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 0 && !popupShown) {
+                document.getElementById('exit-popup').classList.remove('opacity-0', 'pointer-events-none');
+                popupShown = true;
+            }
+        });
+        function closeExitPopup() {
+            document.getElementById('exit-popup').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Particle Effect (Dummy CSS-based)
+        function createParticles() {
+            const container = document.getElementById('particles-js');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'absolute';
+                p.style.width = '2px';
+                p.style.height = '2px';
+                p.style.backgroundColor = 'white';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.opacity = Math.random();
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+    </script>
+
+    <!-- 
+        [HƯỚNG DẪN TÙY CHỈNH]
+        1. Link Form Đăng ký: Thay thế toàn bộ href="#" trong các nút "Đăng ký ngay" bằng link Microsoft Forms hoặc Google Forms.
+        2. Ảnh Mockup: Tìm thẻ img ở Hero Section và Section 06 để thay bằng screenshot thực tế của Slide/Landing Page.
+        3. Countdown: Đang đặt mặc định tới 23:59:59 ngày 12/05/2026.
+    -->
+</body>
+</html>
